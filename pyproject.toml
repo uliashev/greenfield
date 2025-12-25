@@ -19,7 +19,9 @@ dependencies = [
     "uuid7==0.1.0",
     "psycopg2-binary==2.9.9",
     "mypy",
-    "ruff"
+    "ruff",
+    "gunicorn",
+    "django-cors-headers"
 ]
 
 [dependency-groups]
@@ -44,3 +46,6 @@ plugins = ["mypy_django_plugin.main"]
 
 [tool.django-stubs]
 django_settings_module = "config.settings"
+
+[tool.setuptools.packages.find]
+include = ["apps*", "config*", "core*"]

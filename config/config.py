@@ -20,10 +20,10 @@ class Settings(BaseSettings):
     # Environment
     DJANGO_ENV: Literal["local", "docker", "compose"] = "local"
 
-    model_config = SettingsConfigDict(env_file=None, env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(env_file=None, env_file_encoding="utf-8", extra="ignore")
 
     @classmethod
-    def settings_for_env(cls):
+    def settings_for_env(cls) -> "Settings":
         env = os.getenv("DJANGO_ENV", "local")
         logger.info(f"[Pydantic Settings] Loading environment: {env}")
         env_file_map = {
@@ -32,4 +32,4 @@ class Settings(BaseSettings):
         }
         env_file = env_file_map.get(env, ".env.local")
         logger.info(f"[Pydantic Settings] Using environment file: {env_file}")
-        return cls(_env_file=env_file)
+        return cls(_env_file=env_file)  # type: ignore

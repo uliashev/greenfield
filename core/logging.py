@@ -1,6 +1,7 @@
 import logging
 from logging import StreamHandler, Formatter
 from typing import Optional, Any
+from core.middleware import get_request_id
 
 class AppLogger:
     def __init__(self, name: str, level: int = logging.INFO, extra: Optional[dict[str, Any]] = None) -> None:
@@ -18,6 +19,11 @@ class AppLogger:
     def _log(self, level: int, msg: str, **kwargs: Any) -> None:
         extra: dict[str, Any] = self.extra.copy()
         extra.update(kwargs.get('extra', {}))
+
+        # Inject request_id if not present
+        if 'request_id' not in extra:
+            extra['request_id'] = get_request_id() or 'N/A'
+
         self.logger.log(level, msg, extra=extra)
 
     def info(self, msg: str, **kwargs: Any) -> None:
